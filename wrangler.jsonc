@@ -1,0 +1,14 @@
+{
+  // Arabic Typer site. Personal Cloudflare account only.
+  // Deploy by hand: XDG_CONFIG_HOME=~/.config/wrangler-personal npx wrangler deploy
+  // Auto-deploys on push to the production branch via Workers Builds.
+  "account_id": "a4e27944870356895763bab9907401a8",
+  "name": "arabic-site",
+  "compatibility_date": "2026-04-01",
+  "routes": [{ "pattern": "arabic.alicodermaker.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

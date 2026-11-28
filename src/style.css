@@ -1,0 +1,98 @@
+:root {
+  --bg: #f7f5f0;
+  --panel: #ffffff;
+  --ink: #1d1b18;
+  --muted: #6d675e;
+  --line: #e2ddd3;
+  --accent: #1f6f5c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --panel: #1e2125;
+    --ink: #ece8e1;
+    --muted: #9a958c;
+    --line: #2f3338;
+    --accent: #5cc4a6;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, sans-serif;
+}
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 16px; }
+
+.row { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 16px; }
+.row-head { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+
+#output {
+  min-height: 140px;
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-size: 40px;
+  line-height: 2.1;
+  text-align: right;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+#input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: var(--ink);
+  font: 20px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--panel);
+  cursor: pointer;
+}
+.opt { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+
+.keys summary { cursor: pointer; color: var(--muted); }
+#keymap { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+.group h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.group table { border-collapse: collapse; width: 100%; }
+.group td { padding: 3px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.group td.k code { font-size: 13px; }
+.group td.ar { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 22px; text-align: center; white-space: nowrap; }
+.group td.note { color: var(--muted); font-size: 12px; }
+
+.top h1 { font-size: 24px; line-height: 1.25; margin: 4px 0 6px; }
+.top .sub { margin: 0; color: var(--muted); }
+
+#toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+button.tool {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0;
+  min-width: 44px; padding: 2px 8px 4px;
+  background: transparent; color: var(--ink); border: 1px solid var(--line);
+}
+button.tool:hover { border-color: var(--accent); }
+button.tool span { font-family: 'Amiri Quran', serif; font-size: 22px; line-height: 1.6; }
+button.tool small { font-size: 10px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+
+.info h2 { font-size: 18px; margin: 28px 0 10px; }
+.steps { padding-left: 20px; display: grid; gap: 8px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 8px 0 0; color: var(--muted); }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; }
+a { color: var(--accent); }
+
+footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.prose { max-width: 680px; }
+.prose h1 { font-size: 26px; }
+.prose p, .prose li { color: var(--ink); }
