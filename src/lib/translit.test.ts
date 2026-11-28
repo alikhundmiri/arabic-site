@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { transliterate as t } from './translit';
+import { stretch, transliterate as t } from './translit';
 
 describe('transliterate', () => {
   it.each([
@@ -47,5 +47,19 @@ describe('transliterate', () => {
 
   it('can turn off auto sukun', () => {
     expect(t('bismi', { autoSukun: false })).toBe('بِسمِ');
+  });
+
+  it('uses jazm and Urdu digits in Indo-Pak style', () => {
+    expect(t('bismi #12', { style: 'indopak' })).toBe('بِس\u06E1مِ \u06DD۱۲');
+    expect(t('bismi #12', { style: 'arabic' })).toBe('بِس\u0652مِ \u06DD١٢');
+  });
+});
+
+describe('stretch', () => {
+  it('adds tatweel only between joined letters', () => {
+    expect(stretch('بِسْمِ', 1)).toBe('بِـسْـمِ');
+    expect(stretch('دار', 2)).toBe('دار'); // د and ا never join forward
+    expect(stretch('لا', 1)).toBe('لا'); // keeps the lam-alef ligature
+    expect(stretch('بِسْمِ', 0)).toBe('بِسْمِ');
   });
 });

@@ -1,5 +1,5 @@
 // Latin → Arabic transliteration, deterministic and live (no dictionary yet).
-// The scheme is documented in KEYMAP below and shown on screen.
+// The scheme is documented in keymap() below and shown on screen.
 
 const FATHA = 'َ';
 const DAMMA = 'ُ';
@@ -192,7 +192,18 @@ function renderWord(w: Tok[], autoSukun: boolean): string {
   return s;
 }
 
-export interface Options { autoSukun?: boolean }
+export type Style = 'indopak' | 'arabic';
+export interface Options { autoSukun?: boolean; style?: Style }
+
+const URDU_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const JAZM = '\u06E1'; // Indo-Pak sukun, open like a "c"
+
+// Indo-Pak marks: jazm instead of the round sukun, Urdu digits in ayah numbers.
+function toIndoPak(s: string): string {
+  return s
+    .replaceAll(SUKUN, JAZM)
+    .replace(/[٠-٩]/g, (d) => URDU_DIGITS[ARABIC_DIGITS.indexOf(d)]);
+}
 
 export function transliterate(src: string, opts: Options = {}): string {
   const autoSukun = opts.autoSukun ?? true;
@@ -210,29 +221,69 @@ export function transliterate(src: string, opts: Options = {}): string {
     } else word.push(t);
   }
   flush();
-  return out;
+  return opts.style === 'indopak' ? toIndoPak(out) : out;
 }
 
-export const KEYMAP: { group: string; rows: [string, string, string][] }[] = [
-  { group: 'Harakat', rows: [
-    ['a', 'َ', 'zabar (fatha)'], ['i / e', 'ِ', 'zer (kasra)'], ['u / o', 'ُ', 'pesh (damma)'],
-    ['A', 'ٰ', 'khada zabar'], ['I', 'ٖ', 'khadi zer'], ['U', 'ٗ', 'ulta pesh'],
-    ['aN iN uN', 'ً ٍ ٌ', 'tanwin (do zabar, do zer, do pesh)'],
-    ['nn, bb, ll…', 'ّ', 'tashdeed: type the letter twice'],
-    ['~', 'ٓ', 'madd'], ['0', 'ْ', 'sukun (auto between consonants)'],
-  ]},
-  { group: 'Long vowels', rows: [
-    ['aa', 'َا', 'long a'], ['ii / ee', 'ِي', 'long i'], ['uu / oo', 'ُو', 'long u'], ['Y', 'ى', 'alif maqsura'],
-  ]},
-  { group: 'Letters', rows: [
-    ['b t th j', 'ب ت ث ج', ''], ['H kh d dh', 'ح خ د ذ', 'capital H = ح'],
-    ['r z s sh', 'ر ز س ش', ''], ['S D T Z', 'ص ض ط ظ', 'capitals = heavy letters'],
-    ['` gh f q', 'ع غ ف ق', 'backtick = ع'], ['k l m n', 'ك ل م ن', ''],
-    ['h w y', 'ه و ي', ''], ["'", 'ء أ إ ؤ ئ', 'hamza, seat chosen for you'],
-    ['@', 'ة', 'ta marbuta'], ['-', '', 'separator: s-h = سه, not ش'],
-  ]},
-  { group: 'Waqf and ayah end', rows: [
-    ['#255', '۝٢٥٥', 'end of ayah with its number'],
-    ...WAQF.map(([code, ar, note]): [string, string, string] => ['#' + code, ar.trim(), note]),
-  ]},
-];
+// Letter stretch: insert tatweel (ـ) between letters that join, so the word
+// gets wider but stays connected. Never between lam and alef (keeps the ligature).
+const DUAL = new Set([...'بتثجحخسشصضطظعغفقكلمنهيئىـ']);
+const RIGHT = new Set([...'اأإآٱدذرزوؤة']);
+const ALEFS = new Set([...'اأإآٱ']);
+
+export function stretch(text: string, n: number): string {
+  if (n <= 0) return text;
+  const clusters = text.match(/\P{M}\p{M}*/gu) ?? [];
+  const pad = '\u0640'.repeat(n);
+  return clusters
+    .map((c, i) => {
+      const b = c[0], nb = clusters[i + 1]?.[0];
+      const joins = DUAL.has(b) && !!nb && (DUAL.has(nb) || RIGHT.has(nb)) && nb !== '\u0640';
+      return joins && !(b === 'ل' && ALEFS.has(nb!)) ? c + pad : c;
+    })
+    .join('');
+}
+
+type Row = { keys: string[]; ar: string; note: string };
+type Group = { group: string; rows: Row[] };
+
+export function keymap(style: Style): Group[] {
+  const ip = style === 'indopak';
+  const name = (indo: string, arab: string) => (ip ? indo : arab);
+  const digits = ip ? '۲۵۵' : '٢٥٥';
+  return [
+    { group: 'Harakat', rows: [
+      { keys: ['a'], ar: FATHA, note: name('zabar', 'fatha') },
+      { keys: ['i', 'e'], ar: KASRA, note: name('zer', 'kasra') },
+      { keys: ['u', 'o'], ar: DAMMA, note: name('pesh', 'damma') },
+      { keys: ['A'], ar: KHADA_ZABAR, note: name('khada zabar', 'dagger alif') },
+      { keys: ['I'], ar: KHADI_ZER, note: name('khadi zer', 'subscript alif') },
+      { keys: ['U'], ar: ULTA_PESH, note: name('ulta pesh', 'inverted damma') },
+      { keys: ['aN', 'iN', 'uN'], ar: `${FATHATAN} ${KASRATAN} ${DAMMATAN}`, note: name('do zabar, do zer, do pesh', 'tanwin fath, kasr, damm') },
+      { keys: ['nn', 'bb', 'll'], ar: SHADDA, note: name('tashdeed: type the letter twice', 'shadda: type the letter twice') },
+      { keys: ['~'], ar: MADDA, note: name('madd', 'maddah') },
+      { keys: ['0'], ar: ip ? JAZM : SUKUN, note: name('jazm (added between consonants)', 'sukun (added between consonants)') },
+    ]},
+    { group: 'Long vowels', rows: [
+      { keys: ['aa'], ar: FATHA + 'ا', note: 'long a' },
+      { keys: ['ii', 'ee'], ar: KASRA + 'ي', note: 'long i' },
+      { keys: ['uu', 'oo'], ar: DAMMA + 'و', note: 'long u' },
+      { keys: ['Y'], ar: 'ى', note: 'alif maqsura' },
+    ]},
+    { group: 'Letters', rows: [
+      { keys: ['b', 't', 'th', 'j'], ar: 'ب ت ث ج', note: '' },
+      { keys: ['H', 'kh', 'd', 'dh'], ar: 'ح خ د ذ', note: 'capital H = ح' },
+      { keys: ['r', 'z', 's', 'sh'], ar: 'ر ز س ش', note: '' },
+      { keys: ['S', 'D', 'T', 'Z'], ar: 'ص ض ط ظ', note: 'capitals = heavy letters' },
+      { keys: ['`', 'gh', 'f', 'q'], ar: 'ع غ ف ق', note: 'backtick = ع' },
+      { keys: ['k', 'l', 'm', 'n'], ar: 'ك ل م ن', note: '' },
+      { keys: ['h', 'w', 'y'], ar: 'ه و ي', note: '' },
+      { keys: ["'"], ar: 'ء أ إ ؤ ئ', note: 'hamza, seat chosen for you' },
+      { keys: ['@'], ar: 'ة', note: 'ta marbuta' },
+      { keys: ['-'], ar: '', note: 'separator: s-h = سه, not ش' },
+    ]},
+    { group: 'Waqf and ayah end', rows: [
+      { keys: ['#255'], ar: END_OF_AYAH + digits, note: 'end of ayah with its number' },
+      ...WAQF.map(([code, ar, note]) => ({ keys: ['#' + code], ar: ar.trim(), note })),
+    ]},
+  ];
+}

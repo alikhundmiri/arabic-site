@@ -60,29 +60,19 @@ button {
   color: var(--panel);
   cursor: pointer;
 }
-.opt { display: flex; gap: 6px; align-items: center; cursor: pointer; }
 
 .keys summary { cursor: pointer; color: var(--muted); }
-#keymap { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+#keymap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
 .group h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
 .group table { border-collapse: collapse; width: 100%; }
 .group td { padding: 3px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.group td.k code { font-size: 13px; }
-.group td.ar { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 22px; text-align: center; white-space: nowrap; }
+.group td.k { width: 136px; }
+.group td.k kbd:last-child { margin-right: 0; }
+.group td.ar { font-family: var(--ar-font, 'Amiri Quran'), serif; font-size: 22px; text-align: center; white-space: nowrap; }
 .group td.note { color: var(--muted); font-size: 12px; }
 
 .top h1 { font-size: 24px; line-height: 1.25; margin: 4px 0 6px; }
 .top .sub { margin: 0; color: var(--muted); }
-
-#toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-button.tool {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 0;
-  min-width: 44px; padding: 2px 8px 4px;
-  background: transparent; color: var(--ink); border: 1px solid var(--line);
-}
-button.tool:hover { border-color: var(--accent); }
-button.tool span { font-family: 'Amiri Quran', serif; font-size: 22px; line-height: 1.6; }
-button.tool small { font-size: 10px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
 
 .info h2 { font-size: 18px; margin: 28px 0 10px; }
 .steps { padding-left: 20px; display: grid; gap: 8px; }
@@ -96,3 +86,41 @@ footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line);
 .prose { max-width: 680px; }
 .prose h1 { font-size: 26px; }
 .prose p, .prose li { color: var(--ink); }
+
+/* Top bar: brand left, script style + settings right */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-weight: 700; }
+.controls { display: flex; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: transparent; color: var(--ink); }
+.seg button[aria-checked="true"] { background: var(--accent); color: var(--panel); }
+button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+button.ghost:hover { border-color: var(--accent); }
+
+/* Keys shown as keyboard keys */
+kbd {
+  display: inline-block; min-width: 24px; padding: 1px 6px; margin: 2px 4px 2px 0;
+  font: 13px/1.5 ui-monospace, Menlo, monospace; text-align: center;
+  color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+}
+
+/* Settings drawer, slides in from the right */
+#scrim { position: fixed; inset: 0; background: rgb(0 0 0 / 0.35); }
+#scrim[hidden] { display: none; }
+#settings {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(340px, 100vw);
+  background: var(--panel); border-left: 1px solid var(--line);
+  padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px;
+  transform: translateX(100%); transition: transform 0.2s ease; visibility: hidden;
+}
+#settings.open { transform: none; visibility: visible; }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; }
+.drawer-head h2 { margin: 0; font-size: 18px; }
+.field { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.field output { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.field small { font-weight: 400; color: var(--muted); font-size: 12px; }
+.field select, .field input[type="range"] { width: 100%; font: inherit; font-weight: 400; accent-color: var(--accent); }
+.field select { padding: 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.hint { color: var(--muted); font-size: 12px; margin: 0; }

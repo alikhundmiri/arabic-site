@@ -20,6 +20,17 @@
   </head>
   <body>
     <main>
+      <nav class="bar">
+        <span class="brand">Arabic Typer</span>
+        <div class="controls">
+          <div class="seg" role="radiogroup" aria-label="Script style">
+            <button type="button" role="radio" data-style="indopak">Indo-Pak</button>
+            <button type="button" role="radio" data-style="arabic">Arabic</button>
+          </div>
+          <button id="open-settings" type="button" class="ghost" aria-controls="settings">Settings</button>
+        </div>
+      </nav>
+
       <header class="top">
         <h1>Type Arabic with full harakat, in English letters</h1>
         <p class="sub">Type below and the Arabic appears above, with exactly the marks you choose. Free, no sign-up, nothing leaves your browser.</p>
@@ -36,9 +47,7 @@
       <section class="row input-row">
         <div class="row-head">
           <span>Type in English</span>
-          <label class="opt"><input id="autosukun" type="checkbox" checked /> auto sukun</label>
         </div>
-        <div id="toolbar" aria-label="Waqf signs"></div>
         <textarea id="input" dir="ltr" rows="3" autofocus spellcheck="false"
           autocapitalize="off" autocomplete="off" autocorrect="off"
           aria-label="Type Arabic in English letters"
@@ -79,6 +88,37 @@
         Made by <a href="https://www.alicodermaker.com">Ali Khundmiri</a> · <a href="/privacy">Privacy</a>
       </footer>
     </main>
+    <div id="scrim" hidden></div>
+    <aside id="settings" aria-label="Settings" aria-hidden="true" inert>
+      <div class="drawer-head">
+        <h2>Settings</h2>
+        <button id="close-settings" type="button" class="ghost" aria-label="Close settings">Close</button>
+      </div>
+      <label class="field">Font
+        <select id="s-font">
+          <option value="Amiri Quran">Amiri Quran</option>
+          <option value="Scheherazade New">Scheherazade New</option>
+          <option value="Noto Naskh Arabic">Noto Naskh Arabic</option>
+        </select>
+      </label>
+      <label class="field">Text size <output id="o-size"></output>
+        <input id="s-size" type="range" min="24" max="80" step="2" />
+      </label>
+      <label class="field">Line spacing <output id="o-line"></output>
+        <input id="s-line" type="range" min="1.4" max="3.6" step="0.1" />
+      </label>
+      <label class="field">Letter spacing <output id="o-stretch"></output>
+        <input id="s-stretch" type="range" min="0" max="4" step="1" />
+        <small>Stretches the joins (ـ) so letters stay connected. Included when you copy.</small>
+      </label>
+      <label class="field">Word spacing <output id="o-word"></output>
+        <input id="s-word" type="range" min="0" max="1.5" step="0.05" />
+        <small>On screen only; copied text keeps normal spaces.</small>
+      </label>
+      <label class="check"><input id="s-autosukun" type="checkbox" /> Add sukun / jazm between consonants automatically</label>
+      <button id="s-reset" type="button" class="ghost">Reset to defaults</button>
+      <p class="hint">Saved in this browser.</p>
+    </aside>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
