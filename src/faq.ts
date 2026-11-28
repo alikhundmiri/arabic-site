@@ -1,0 +1,21 @@
+// FAQ shown on the page and in the FAQPage structured data. `a` may hold simple HTML.
+export const FAQ: { q: string; a: string }[] = [
+  { q: 'Does it guess the harakat for me?',
+    a: 'No. You type every mark yourself, so nothing is guessed and nothing is AI. The one helper is sukun (jazm): it is added between two consonants automatically, and you can switch that off in Settings.' },
+  { q: 'How do I tell tashdeed from khada zabar?',
+    a: 'Doubling a letter always means tashdeed (shadda). Khada zabar (dagger alif) is capital <code>A</code>. So <code>nnA</code> is tashdeed with khada zabar, and <code>nA</code> is khada zabar alone.' },
+  { q: 'How do I type the heavy letters like ص and ح?',
+    a: 'Use capitals: <code>S D T Z H</code> give ص ض ط ظ ح. A backtick <code>`</code> gives ع and an apostrophe <code>\'</code> gives hamza, with its seat chosen for you.' },
+  { q: 'What is the difference between the Indo-Pak and Arabic styles?',
+    a: 'Indo-Pak style writes sukun as jazm (ۡ), uses Urdu digits in ayah numbers and calls the marks zabar, zer, pesh, khada zabar and ulta pesh. Arabic style uses the round sukun (ْ), Arabic digits and the names fatha, kasra, damma and dagger alif. Switch at the top right; all text updates at once.' },
+  { q: 'How do I add waqf signs and ayah numbers?',
+    a: 'Type <code>#</code> and a code after the word: <code>#t</code> ؕ, <code>#j</code> ۚ, <code>#m</code> ۘ, <code>#la</code> ۙ, <code>#sl</code> ۖ, <code>#ql</code> ۗ, <code>#sk</code> ۜ, <code>#waqfa</code> وقفه. <code>#255</code> adds the end-of-ayah mark with the number 255.' },
+  { q: 'Where can I paste the Arabic?',
+    a: 'Anywhere that takes text: Word, Google Docs, WhatsApp, Claude, ChatGPT. Canva and some design apps place the marks wrongly unless you pick a font with Quranic mark support, such as Amiri Quran.' },
+  { q: 'Can AI assistants use Arabic Typer?',
+    a: 'Yes. An assistant can give you a link like <a href="/?t=inna%20allAha">arabic.alicodermaker.com/?t=inna%20allAha</a> that opens with the text typed in, or call the free API at <code>/api/convert?t=…</code> to get the Arabic back. Instructions for AI tools are in <a href="/llms.txt">llms.txt</a>.' },
+  { q: 'Is the Arabic checked against the Quran?',
+    a: 'Not yet. A live "this matches 2:255" check is planned. Until then, check any ayah against a printed mushaf before you publish it.' },
+  { q: 'Is my text saved or sent anywhere?',
+    a: 'Text you type on this page stays in your browser so it is still there when you come back. It is never sent to a server. See the <a href="/privacy">privacy page</a>.' },
+];

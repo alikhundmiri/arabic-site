@@ -163,7 +163,10 @@ function renderWord(w: Tok[], autoSukun: boolean): string {
         break;
       }
       case 'hz': {
-        const p = w[i - 1], n = w[i + 1];
+        // Look past explicit marks (shaa~'a: the madd sits between aa and ').
+        let pi = i - 1;
+        while (w[pi]?.k === 'm') pi--;
+        const p = w[pi], n = w[i + 1];
         const pv = p && (p.k === 'v' || p.k === 'L') ? p.v : null;
         const nv = vowelOf(n);
         if (p?.k === 'L') s += 'ء';
@@ -243,8 +246,14 @@ export function stretch(text: string, n: number): string {
     .join('');
 }
 
-type Row = { keys: string[]; ar: string; note: string };
+// One key (or alternatives like i / e) and the Arabic it gives.
+export type Pair = { keys: string[]; ar: string };
+type Row = { pairs: Pair[]; note: string };
 type Group = { group: string; rows: Row[] };
+
+const P = (keys: string | string[], ar: string): Pair => ({ keys: [keys].flat(), ar });
+const letters = (spec: string): Pair[] =>
+  spec.split(' ').map((kv) => { const [k, ar] = kv.split(':'); return P(k, ar); });
 
 export function keymap(style: Style): Group[] {
   const ip = style === 'indopak';
@@ -252,38 +261,37 @@ export function keymap(style: Style): Group[] {
   const digits = ip ? '۲۵۵' : '٢٥٥';
   return [
     { group: 'Harakat', rows: [
-      { keys: ['a'], ar: FATHA, note: name('zabar', 'fatha') },
-      { keys: ['i', 'e'], ar: KASRA, note: name('zer', 'kasra') },
-      { keys: ['u', 'o'], ar: DAMMA, note: name('pesh', 'damma') },
-      { keys: ['A'], ar: KHADA_ZABAR, note: name('khada zabar', 'dagger alif') },
-      { keys: ['I'], ar: KHADI_ZER, note: name('khadi zer', 'subscript alif') },
-      { keys: ['U'], ar: ULTA_PESH, note: name('ulta pesh', 'inverted damma') },
-      { keys: ['aN', 'iN', 'uN'], ar: `${FATHATAN} ${KASRATAN} ${DAMMATAN}`, note: name('do zabar, do zer, do pesh', 'tanwin fath, kasr, damm') },
-      { keys: ['nn', 'bb', 'll'], ar: SHADDA, note: name('tashdeed: type the letter twice', 'shadda: type the letter twice') },
-      { keys: ['~'], ar: MADDA, note: name('madd', 'maddah') },
-      { keys: ['0'], ar: ip ? JAZM : SUKUN, note: name('jazm (added between consonants)', 'sukun (added between consonants)') },
+      { pairs: [P('a', FATHA)], note: name('zabar', 'fatha') },
+      { pairs: [P(['i', 'e'], KASRA)], note: name('zer', 'kasra') },
+      { pairs: [P(['u', 'o'], DAMMA)], note: name('pesh', 'damma') },
+      { pairs: [P('A', KHADA_ZABAR)], note: name('khada zabar', 'dagger alif') },
+      { pairs: [P('I', KHADI_ZER)], note: name('khadi zer', 'subscript alif') },
+      { pairs: [P('U', ULTA_PESH)], note: name('ulta pesh', 'inverted damma') },
+      { pairs: [P('aN', FATHATAN), P('iN', KASRATAN), P('uN', DAMMATAN)], note: name('do zabar, do zer, do pesh', 'tanwin') },
+      { pairs: [P('nn', 'نّ'), P('bb', 'بّ')], note: name('tashdeed: type the letter twice', 'shadda: type the letter twice') },
+      { pairs: [P('~', MADDA)], note: name('madd', 'maddah') },
+      { pairs: [P('0', ip ? JAZM : SUKUN)], note: name('jazm (added between consonants)', 'sukun (added between consonants)') },
     ]},
     { group: 'Long vowels', rows: [
-      { keys: ['aa'], ar: FATHA + 'ا', note: 'long a' },
-      { keys: ['ii', 'ee'], ar: KASRA + 'ي', note: 'long i' },
-      { keys: ['uu', 'oo'], ar: DAMMA + 'و', note: 'long u' },
-      { keys: ['Y'], ar: 'ى', note: 'alif maqsura' },
+      { pairs: [P('aa', 'ـَا')], note: 'long a' },
+      { pairs: [P(['ii', 'ee'], 'ـِي')], note: 'long i' },
+      { pairs: [P(['uu', 'oo'], 'ـُو')], note: 'long u' },
+      { pairs: [P('Y', 'ى')], note: 'alif maqsura' },
     ]},
     { group: 'Letters', rows: [
-      { keys: ['b', 't', 'th', 'j'], ar: 'ب ت ث ج', note: '' },
-      { keys: ['H', 'kh', 'd', 'dh'], ar: 'ح خ د ذ', note: 'capital H = ح' },
-      { keys: ['r', 'z', 's', 'sh'], ar: 'ر ز س ش', note: '' },
-      { keys: ['S', 'D', 'T', 'Z'], ar: 'ص ض ط ظ', note: 'capitals = heavy letters' },
-      { keys: ['`', 'gh', 'f', 'q'], ar: 'ع غ ف ق', note: 'backtick = ع' },
-      { keys: ['k', 'l', 'm', 'n'], ar: 'ك ل م ن', note: '' },
-      { keys: ['h', 'w', 'y'], ar: 'ه و ي', note: '' },
-      { keys: ["'"], ar: 'ء أ إ ؤ ئ', note: 'hamza, seat chosen for you' },
-      { keys: ['@'], ar: 'ة', note: 'ta marbuta' },
-      { keys: ['-'], ar: '', note: 'separator: s-h = سه, not ش' },
+      { pairs: letters('b:ب t:ت th:ث j:ج'), note: '' },
+      { pairs: letters('H:ح kh:خ d:د dh:ذ'), note: 'capital H = ح' },
+      { pairs: letters('r:ر z:ز s:س sh:ش'), note: '' },
+      { pairs: letters('S:ص D:ض T:ط Z:ظ'), note: 'capitals = heavy letters' },
+      { pairs: letters('`:ع gh:غ f:ف q:ق'), note: 'backtick = ع' },
+      { pairs: letters('k:ك l:ل m:م n:ن'), note: '' },
+      { pairs: letters('h:ه w:و y:ي @:ة'), note: '@ = ta marbuta' },
+      { pairs: [P("'", 'ء أ إ ؤ ئ')], note: 'hamza, seat chosen for you' },
+      { pairs: [P('-', '')], note: 'separator: s-h = سه, not ش' },
     ]},
     { group: 'Waqf and ayah end', rows: [
-      { keys: ['#255'], ar: END_OF_AYAH + digits, note: 'end of ayah with its number' },
-      ...WAQF.map(([code, ar, note]) => ({ keys: ['#' + code], ar: ar.trim(), note })),
+      { pairs: [P('#255', END_OF_AYAH + digits)], note: 'end of ayah with its number' },
+      ...WAQF.map(([code, ar, note]) => ({ pairs: [P('#' + code, ar.trim())], note })),
     ]},
   ];
 }

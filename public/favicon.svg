@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f6f5c"/><text x="32" y="46" font-size="40" text-anchor="middle" fill="#fff" font-family="Amiri, 'Geeza Pro', serif">ع</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14705a"/><stop offset="1" stop-color="#0b3d33"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="url(#g)"/>
+<path d="M53.21 53.21 L10.79 53.21 L10.79 10.79 L53.21 10.79Z M32.00 62.00 L2.00 32.00 L32.00 2.00 L62.00 32.00Z" fill="#f2c14e"/>
+<circle cx="32" cy="32" r="21.5" fill="#fff8e6"/>
+<g fill="#0b3d33" stroke="#0b3d33" stroke-width="28" stroke-linejoin="round"><path d="M217 459Q247 472 288 449Q309 437 323.5 424.5Q338 412 346 400Q356 386 333 390Q209 415 120 304Q116 298 123 291Q193 227 287 237Q301 238 334 257Q393 293 426.0 313.0Q459 333 466 337Q484 346 475 320Q452 256 440 250Q400 232 350.5 201.5Q301 171 242 128Q112 34 94 -131Q85 -219 136 -283Q219 -387 507 -377Q546 -375 597.5 -369.0Q649 -363 712 -352Q724 -350 725 -355Q730 -370 616 -427Q552 -459 518 -462Q371 -477 276 -456Q56 -406 64 -185Q72 37 198 160Q119 192 94 226Q84 239 85 257Q90 305 110 343Q156 429 217 459Z" transform="translate(20.23 35.93) scale(0.03112 -0.03112)"/></g>
+<g fill="#d9480f"><path d="M344 1012Q366 1026 360 1003L351 974Q348 963 331 953L156 852Q140 843 140 860V875Q140 883 156 896Z" transform="translate(25.07 47.84) scale(0.03563 -0.03563)"/></g>
+</svg>

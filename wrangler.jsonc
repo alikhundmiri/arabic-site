@@ -4,10 +4,13 @@
   // Auto-deploys on push to the production branch via Workers Builds.
   "account_id": "a4e27944870356895763bab9907401a8",
   "name": "arabic-site",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-04-01",
   "routes": [{ "pattern": "arabic.alicodermaker.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }

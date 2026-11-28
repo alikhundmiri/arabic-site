@@ -21,6 +21,8 @@ describe('transliterate', () => {
     ['shay\'', 'شَيْء'],
     ['bi\'r', 'بِئْر'],
     ['hudaY', 'هُدَى'],
+    ["shaa~'a", 'شَا\u0653ءَ'],
+    ['in0 shaa~\'a allAhu', 'إِنْ شَا\u0653ءَ اللّٰهُ'],
     ['mUsaa', 'مٗسَا'],
     ['maa?', 'مَا؟'],
   ])('%s → %s', (input, expected) => {

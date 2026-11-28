@@ -64,12 +64,6 @@ button {
 .keys summary { cursor: pointer; color: var(--muted); }
 #keymap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
 .group h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
-.group table { border-collapse: collapse; width: 100%; }
-.group td { padding: 3px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.group td.k { width: 136px; }
-.group td.k kbd:last-child { margin-right: 0; }
-.group td.ar { font-family: var(--ar-font, 'Amiri Quran'), serif; font-size: 22px; text-align: center; white-space: nowrap; }
-.group td.note { color: var(--muted); font-size: 12px; }
 
 .top h1 { font-size: 24px; line-height: 1.25; margin: 4px 0 6px; }
 .top .sub { margin: 0; color: var(--muted); }
@@ -124,3 +118,25 @@ kbd {
 .field select { padding: 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
 .hint { color: var(--muted); font-size: 12px; margin: 0; }
+
+/* Key map: rows of [key] letter pairs, roomy enough for marks above and below */
+.krow { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.pairs { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pair { display: inline-flex; align-items: baseline; gap: 6px; }
+.pair kbd { margin: 0; }
+.pair .or { color: var(--muted); font-size: 12px; margin: 0 2px; }
+.pair .ar {
+  font-family: var(--ar-font, 'Amiri Quran'), serif; font-size: 24px;
+  line-height: 2.2; min-width: 1.2em; text-align: center;
+}
+.krow .note { color: var(--muted); font-size: 12px; margin-left: auto; text-align: right; }
+
+/* Examples */
+.lead { color: var(--muted); margin: -4px 0 12px; }
+.examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.ex { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+.ex-head { display: grid; }
+.ex-head small { color: var(--muted); font-size: 12px; }
+.ex-ar { font-family: var(--ar-font, 'Amiri Quran'), serif; font-size: 28px; line-height: 2.2; text-align: right; }
+.ex-typed { font-size: 13px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ex-typed code { overflow-wrap: anywhere; }

@@ -63,18 +63,30 @@ function showMarks(ar: string) {
 }
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
+// Each key sits next to the Arabic it gives: [b] ب  [t] ت  …  read left to right.
 function renderKeymap() {
   keymapEl.innerHTML = keymap(settings.style).map((g) =>
-    `<div class="group"><h3>${g.group}</h3><table>${g.rows.map((r) =>
-      `<tr><td class="k">${r.keys.map((k) => `<kbd>${esc(k)}</kbd>`).join('')}</td>` +
-      `<td class="ar" dir="rtl" lang="ar">${showMarks(r.ar)}</td><td class="note">${esc(r.note)}</td></tr>`,
-    ).join('')}</table></div>`,
+    `<div class="group"><h3>${g.group}</h3>${g.rows.map((r) =>
+      `<div class="krow"><div class="pairs">${r.pairs.map((p) =>
+        `<span class="pair">${p.keys.map((k) => `<kbd>${esc(k)}</kbd>`).join('<span class="or">/</span>')}` +
+        (p.ar ? `<span class="ar" dir="rtl" lang="ar">${showMarks(p.ar)}</span>` : '') + '</span>',
+      ).join('')}</div>${r.note ? `<div class="note">${esc(r.note)}</div>` : ''}</div>`,
+    ).join('')}</div>`,
   ).join('');
+}
+
+// Examples section: the page ships the Arabic pre-rendered for search engines;
+// re-render it here so it follows the Indo-Pak / Arabic switch.
+function renderExamples() {
+  document.querySelectorAll<HTMLElement>('[data-typed]').forEach((el) => {
+    el.textContent = transliterate(el.dataset.typed!, { style: settings.style });
+  });
 }
 
 function refresh() {
   applyLook();
   renderKeymap();
+  renderExamples();
   render();
   save();
 }
