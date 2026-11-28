@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "stats": "XDG_CONFIG_HOME=$HOME/.config/wrangler-personal wrangler d1 execute arabic-typer-stats --remote --command \"SELECT day, path, agent, n FROM hits ORDER BY day DESC, n DESC LIMIT 100\"",
+    "deploy": "npm run build && XDG_CONFIG_HOME=$HOME/.config/wrangler-personal wrangler deploy"
   },
   "devDependencies": {
     "@fontsource/amiri-quran": "^5.3.0",

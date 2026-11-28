@@ -17,8 +17,11 @@ if (GA_ID && location.hostname !== 'localhost') {
   window.gtag('js', new Date());
   // Share links carry typed text in ?t=…, so never send the query string or hash.
   const strip = (u: string) => u.split(/[?#]/)[0];
+  // Links handed out by AI tools carry ref=ai: report those visits as an AI source.
+  const ref = new URLSearchParams(location.search).get('ref');
+  const campaign = ref && /^[a-z0-9-]{1,32}$/.test(ref) ? `?utm_source=${ref}&utm_medium=referral` : '';
   window.gtag('config', GA_ID, {
-    page_location: strip(location.href),
+    page_location: strip(location.href) + campaign,
     page_referrer: strip(document.referrer),
   });
 }

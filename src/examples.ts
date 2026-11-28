@@ -16,4 +16,3 @@ export const EXAMPLES: Example[] = [
 ];
 
 export const SITE = 'https://arabic.alicodermaker.com';
-export const tryLink = (typed: string) => `${SITE}/?t=${encodeURIComponent(typed)}`;
