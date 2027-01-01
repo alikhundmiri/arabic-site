@@ -12,12 +12,12 @@
     "deploy": "npm run build && XDG_CONFIG_HOME=$HOME/.config/wrangler-personal wrangler deploy"
   },
   "devDependencies": {
-    "@fontsource/amiri-quran": "^5.3.0",
-    "@fontsource/noto-naskh-arabic": "^5.3.0",
-    "@fontsource/scheherazade-new": "^5.3.0",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.11",
-    "vitest": "^2.1.8",
-    "wrangler": "^4.169.0"
+    "@fontsource/amiri-quran": "^6.0.0",
+    "@fontsource/noto-naskh-arabic": "^6.0.0",
+    "@fontsource/scheherazade-new": "^6.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }
